@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Risk Roller | Battle Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app-container">
+        <header class="site-header">
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <div>
+                    <h1>RISK ROLLER</h1>
+                    <p class="subtitle">BATTLE SIMULATOR</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+			<p class="eyebrow">COMMAND YOUR ARMIES</p>
+			<h2>Risk Battle Simulator</h2>
+			<p>Set your forces. Choose your dice. Let the battle unfold.</p>
+		</section>
+
+        <section class="setup-panel panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BATTLE CONFIGURATION</p>
+                    <h2>Deploy your armies</h2>
+                </div>
+                <span class="step-label">01 / SETUP</span>
+            </div>
+
+            <div class="army-grid">
+                <div class="army-card attacker-card">
+                    <div class="army-heading">
+                        <span class="army-symbol attacker-symbol">⚔</span>
+                        <div>
+                            <h3>Attacker</h3>
+                            <p>Initiating the assault</p>
+                        </div>
+                    </div>
+
+                    <label for="attackerTroops">Starting troops</label>
+                    <input id="attackerTroops" type="number" min="2" max="1000" value="10">
+
+                    <label for="attackerDice">Attack dice</label>
+                    <select id="attackerDice">
+                        <option value="1">1 die</option>
+                        <option value="2">2 dice</option>
+                        <option value="3" selected>3 dice</option>
+                    </select>
+
+                    <p class="input-hint" id="attackerHint">Maximum 3 dice. Attacker must leave 1 troop behind.</p>
+                </div>
+
+                <div class="versus">VS</div>
+
+                <div class="army-card defender-card">
+                    <div class="army-heading">
+                        <span class="army-symbol defender-symbol">🛡</span>
+                        <div>
+                            <h3>Defender</h3>
+                            <p>Holding the territory</p>
+                        </div>
+                    </div>
+
+                    <label for="defenderTroops">Starting troops</label>
+                    <input id="defenderTroops" type="number" min="1" max="1000" value="6">
+
+                    <label for="defenderDice">Defense dice</label>
+                    <select id="defenderDice">
+                        <option value="1">1 die</option>
+                        <option value="2" selected>2 dice</option>
+                    </select>
+
+                    <p class="input-hint" id="defenderHint">Maximum 2 dice, limited by defending troops.</p>
+                </div>
+            </div>
+
+            <div class="battle-options">
+                <div class="option-group">
+                    <label for="playbackMode">Battle presentation</label>
+                    <select id="playbackMode">
+                        <option value="animated" selected>Animated — round by round</option>
+                        <option value="instant">Instant — show final result</option>
+                    </select>
+                </div>
+
+                <div class="option-group" id="speedGroup">
+                    <label for="playbackSpeed">Playback speed</label>
+                    <select id="playbackSpeed">
+                        <option value="2500">Slow</option>
+                        <option value="1500" selected>Normal</option>
+                        <option value="700">Fast</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="startBattle" class="primary-button">
+                <span>⚔</span> ROLL BATTLE
+            </button>
+
+            <p id="setupError" class="error-message" role="alert"></p>
+        </section>
+
+        <section id="battlePanel" class="battle-panel panel hidden">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE CONFLICT</p>
+                    <h2>Battle report</h2>
+                </div>
+                <span class="step-label" id="roundCounter">ROUND 0</span>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-card attacker-score">
+                    <p>ATTACKER</p>
+                    <strong id="attackerRemaining">—</strong>
+                    <span>troops remaining</span>
+                </div>
+                <div class="score-divider">VS</div>
+                <div class="score-card defender-score">
+                    <p>DEFENDER</p>
+                    <strong id="defenderRemaining">—</strong>
+                    <span>troops remaining</span>
+                </div>
+            </div>
+
+            <div id="roundDisplay" class="round-display">
+                <p class="empty-state">Your battle is ready to begin.</p>
+            </div>
+
+            <div id="playbackControls" class="playback-controls hidden">
+                <button id="pauseButton" class="secondary-button">Ⅱ Pause</button>
+                <button id="nextButton" class="secondary-button">Next round →</button>
+                <span id="playbackStatus" class="playback-status">Playing</span>
+            </div>
+
+            <div id="battleResult" class="battle-result hidden">
+                <p class="eyebrow">BATTLE CONCLUDED</p>
+                <h3 id="winnerText"></h3>
+                <p id="resultSummary"></p>
+            </div>
+        </section>
+
+        <footer>
+            <p>RISK ROLLER <span>•</span> For enjoyable game experiences</p>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
