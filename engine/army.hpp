@@ -1,15 +1,16 @@
 #pragma once
 
-#pragma once
-
 class Army {
-    private:
-        unsigned int troopCount;
+private:
+    unsigned int troopCount;
 
-    public:
-        Army(unsigned int troops);
+public:
+    explicit Army(unsigned int troops);
 
-        unsigned int getTroopCount() const;
+    unsigned int getTroopCount() const;
 
-        bool subtractTroops(unsigned int losses);
+    bool subtractTroops(
+        unsigned int losses,
+        unsigned int minimumRemaining
+    );
 };
